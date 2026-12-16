@@ -87,13 +87,13 @@ Item {
         id: appear
 
         PauseAnimation {
-            duration: Tokens.ms(60 + 80 * ((root.cell?.x ?? 1) - 1))
+            duration: Tokens.ms(20 + 30 * ((root.cell?.x ?? 1) - 1))
         }
         NumberAnimation {
             target: root
             property: "opacity"
             to: 1
-            duration: Tokens.ms(180)
+            duration: Tokens.ms(120)
         }
     }
 

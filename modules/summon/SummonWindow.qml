@@ -50,7 +50,7 @@ PanelWindow {
     Timer {
         id: closeTimer
 
-        interval: 220
+        interval: Tokens.ms(160)
         onTriggered: root.closing = false
     }
 
@@ -82,17 +82,17 @@ PanelWindow {
 
         Behavior on scale {
             NumberAnimation {
-                duration: root.active ? 350 : 200
+                duration: Tokens.ms(root.active ? 240 : 150)
                 easing.type: Easing.BezierSpline
-                easing.bezierCurve: root.active ? [0.42, 1.67, 0.21, 0.9, 1, 1] : [0.34, 0.8, 0.34, 1, 1, 1]
+                easing.bezierCurve: root.active ? Tokens.ease : Tokens.easeIn
             }
         }
 
         Behavior on opacity {
             NumberAnimation {
-                duration: 180
+                duration: Tokens.ms(140)
                 easing.type: Easing.BezierSpline
-                easing.bezierCurve: [0.34, 0.8, 0.34, 1, 1, 1]
+                easing.bezierCurve: Tokens.ease
             }
         }
 

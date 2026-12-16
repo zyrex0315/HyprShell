@@ -11,3 +11,4 @@ NotificationsPopout 1.0 NotificationsPopout.qml
 MediaPopout 1.0 MediaPopout.qml
 WindowPopout 1.0 WindowPopout.qml
 TrayMenuPopout 1.0 TrayMenuPopout.qml
+NightLightPopout 1.0 NightLightPopout.qml

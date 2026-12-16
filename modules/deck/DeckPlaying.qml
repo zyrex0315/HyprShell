@@ -12,7 +12,7 @@ Rectangle {
     property real progress: 0
     signal opened
 
-    color: Tokens.surface
+    color: Tokens.glass(Tokens.surface)
     border.width: 1
     border.color: Tokens.line2
 

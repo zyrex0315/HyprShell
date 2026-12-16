@@ -727,7 +727,7 @@ Item {
             visible: Players.active !== null
             width: root.deck.thumbW
             height: 150
-            color: Tokens.surface
+            color: Tokens.glass(Tokens.surface)
             border.width: 1
             border.color: mediaHov.hovered ? Tokens.fg : Tokens.line2
 
@@ -842,7 +842,7 @@ Item {
 
     component Card: Rectangle {
         width: parent ? parent.width : 0
-        color: Tokens.alpha(Tokens.surface, 0.7)
+        color: Tokens.alpha(Tokens.surface, 0.7 * Tokens.opacity)
         border.width: 1
         border.color: Tokens.line2
     }

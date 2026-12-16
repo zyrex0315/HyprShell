@@ -241,6 +241,23 @@ Item {
                 on: h?.on ?? false
                 onToggled: Hdr.toggle(root.cur.name)
             }
+            Check {
+                width: parent.width
+                title: "NIGHT LIGHT"
+                zh: "夜間濾藍光"
+                note: "WARM SCREEN SHADER"
+                on: NightLight.enabled
+                onToggled: NightLight.toggle()
+            }
+            Level {
+                width: parent.width
+                title: "COLOUR TEMP"
+                zh: "色溫"
+                readout: `${NightLight.temperature}K`
+                segments: 20
+                value: (NightLight.maxTemp - NightLight.temperature) / (NightLight.maxTemp - NightLight.minTemp)
+                onPicked: v => NightLight.setTemperature(NightLight.maxTemp - v * (NightLight.maxTemp - NightLight.minTemp))
+            }
             Item {
                 width: 1
                 height: 18

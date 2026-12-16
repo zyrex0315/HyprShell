@@ -26,13 +26,23 @@ ColumnLayout {
     Component.onDestruction: Net.setScanning(false)
 
     ListItem {
+        id: wiredRow
+
         Layout.fillWidth: true
         visible: Net.wired !== null
+        disabled: Net.wiredBusy
         icon: "lan"
         title: "Wired"
-        subtitle: Net.wired?.connected ? `Connected · ${Net.addressOf(Net.wired)}` + (Net.wired.linkSpeed ? ` · ${Net.wired.linkSpeed} Mb/s` : "") : Net.wired?.hasLink ? "Link up, not connected" : "No link"
-        active: Net.wired?.connected ?? false
+        subtitle: Net.wiredBusy ? (Net.wiredConnected ? "Disconnecting…" : "Connecting…") : Net.wired?.connected ? `Connected · ${Net.addressOf(Net.wired)}` + (Net.wired.linkSpeed ? ` · ${Net.wired.linkSpeed} Mb/s` : "") : Net.wired?.hasLink ? "Link up · disconnected" : "No link"
+        active: Net.wiredConnected
         accent: Colours.success
+        onClicked: Net.toggleWired()
+
+        Toggle {
+            enabled: !Net.wiredBusy
+            checked: Net.wiredConnected
+            onToggled: v => Net.setWiredEnabled(v)
+        }
     }
 
     SectionLabel {

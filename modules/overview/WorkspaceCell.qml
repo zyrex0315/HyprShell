@@ -18,7 +18,7 @@ Rectangle {
 
     width: overview.cellW
     height: overview.cellH
-    color: dropTarget ? Tokens.alpha(Tokens.accent, 0.3) : Tokens.surface
+    color: dropTarget ? Tokens.alpha(Tokens.accent, 0.35) : Tokens.glass(Tokens.surface)
     border.width: 1
     border.color: dropTarget ? Tokens.accent : current ? Tokens.line3 : Tokens.line2
 

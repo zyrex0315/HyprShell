@@ -74,7 +74,7 @@ Item {
     }
 
     function fade(order: int): real {
-        return Math.max(0, Math.min(1, cascade * 14 - order));
+        return Math.max(0, Math.min(1, cascade * 15 - order));
     }
 
     width: Theme.barWidth
@@ -83,7 +83,7 @@ Item {
 
     Behavior on x {
         NumberAnimation {
-            duration: Tokens.ms(root.revealed ? 220 : 180)
+            duration: Tokens.ms(root.revealed ? 160 : 130)
             easing.type: Easing.BezierSpline
             easing.bezierCurve: root.revealed ? Tokens.ease : Tokens.easeIn
         }
@@ -91,7 +91,7 @@ Item {
 
     onRevealedChanged: {
         if (revealed) {
-            rule.play(340);
+            rule.play(260);
             cascadeAnim.restart();
             Resources.watchers++;
         } else {
@@ -106,12 +106,12 @@ Item {
         property: "cascade"
         from: 0
         to: 1
-        duration: Tokens.ms(420)
+        duration: Tokens.ms(260)
     }
 
     Rectangle {
         anchors.fill: parent
-        color: Tokens.surface
+        color: Tokens.glass(Tokens.surface)
     }
 
     // the exposed edge: a rule with ruler ticks
@@ -234,6 +234,8 @@ Item {
                 }
             }
             Grid {
+                readonly property var occ: KGrid.occupancy(root.cell?.activity ?? "")
+
                 anchors.right: parent.right
                 anchors.rightMargin: 22
                 anchors.verticalCenter: parent.verticalCenter
@@ -245,14 +247,13 @@ Item {
 
                     Rectangle {
                         required property int index
-                        readonly property var occ: KGrid.occupancy(root.cell?.activity ?? "")
                         readonly property int gx: index % KGrid.columns + 1
                         readonly property int gy: Math.floor(index / KGrid.columns) + 1
                         readonly property bool cur: gx === (root.cell?.x ?? 0) && gy === (root.cell?.y ?? 0)
 
                         width: 5
                         height: 5
-                        color: cur ? Tokens.accent : occ[gx + "," + gy] ? (kgRow.lit ? Tokens.invFg : Tokens.fg2) : (kgRow.lit ? Tokens.alpha(Tokens.invFg, 0.25) : Tokens.line2)
+                        color: cur ? Tokens.accent : parent.occ[gx + "," + gy] ? (kgRow.lit ? Tokens.invFg : Tokens.fg2) : (kgRow.lit ? Tokens.alpha(Tokens.invFg, 0.25) : Tokens.line2)
                     }
                 }
             }
@@ -315,19 +316,36 @@ Item {
             opacity: root.fade(8)
         }
         RailRow {
+            id: nightRow
+
+            popout: "nightlight"
+            pinOnClick: false
+            icon: NightLight.enabled ? "nightlight" : "wb_sunny"
+            key: "NIGHT"
+            zh: "夜覽"
+            value: NightLight.enabled ? `${NightLight.temperature}K` : "OFF"
+            opacity: root.fade(9)
+            onClicked: m => {
+                if (m.button === Qt.LeftButton)
+                    NightLight.toggle();
+                else if (m.button === Qt.RightButton)
+                    nightRow.pin();
+            }
+        }
+        RailRow {
             popout: "media"
             shown: Players.active !== null
             icon: "graphic_eq"
             key: "PLAYER"
             zh: "播放"
             value: Players.active ? `${Players.active.isPlaying ? "▶" : "Ⅱ"} ${Players.active.trackTitle}` : ""
-            opacity: root.fade(9)
+            opacity: root.fade(10)
         }
 
         Section {
             no: "02"
             title: Tokens.bi("SYSTEM", "系統")
-            opacity: root.fade(10)
+            opacity: root.fade(11)
         }
 
         RailRow {
@@ -335,7 +353,7 @@ Item {
 
             popout: "resources"
             height: 88
-            opacity: root.fade(11)
+            opacity: root.fade(12)
 
             Column {
                 x: 22
@@ -401,7 +419,7 @@ Item {
                 height: 36
                 indent: 28
                 key: (modelData.tooltipTitle || modelData.title || modelData.id).toUpperCase()
-                opacity: root.fade(12)
+                opacity: root.fade(13)
                 onClicked: m => {
                     if (m.button === Qt.LeftButton)
                         modelData.activate();
@@ -430,7 +448,7 @@ Item {
         rotation: -90
         transformOrigin: Item.Center
         text: `DISPLAY ${root.p2(Array.from(Quickshell.screens).findIndex(s => s.name === root.monitor?.name) + 1)} · ${root.monitor?.name ?? ""} · ${Sys.host.toUpperCase()}`
-        opacity: root.fade(13)
+        opacity: root.fade(14)
     }
 
     Column {
@@ -440,7 +458,7 @@ Item {
         anchors.bottomMargin: 16
         width: parent.width - 1
         spacing: 6
-        opacity: root.fade(13)
+        opacity: root.fade(14)
 
         Row {
             x: 16

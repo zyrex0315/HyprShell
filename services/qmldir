@@ -28,3 +28,4 @@ singleton Covered 1.0 Covered.qml
 singleton LabScheme 1.0 LabScheme.qml
 MonitorWorkspace 1.0 MonitorWorkspace.qml
 singleton Clipboard 1.0 Clipboard.qml
+singleton NightLight 1.0 NightLight.qml

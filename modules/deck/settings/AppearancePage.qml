@@ -293,7 +293,7 @@ Item {
                     onToggled: ShellState.toggle("deskLyrics")
                 }
             }
-            // the check sits on the left column's third row
+            // the check sits on the left column's fourth row
             Item {
                 width: (parent.width - 48) / 2
                 height: windows.y + windows.height
@@ -307,10 +307,20 @@ Item {
                     value: Config.animSpeed / 2
                     onPicked: v => Config.setValue("animation", "scale", Math.round(v * 20) / 10)
                 }
+                Level {
+                    y: 68
+                    width: parent.width
+                    title: "PANEL OPACITY"
+                    zh: "面板透明度"
+                    readout: `${Math.round(Config.appearance.opacity * 100)}%`
+                    segments: 14
+                    value: Math.max(0, Math.min(1, (Config.appearance.opacity - 0.3) / 0.7))
+                    onPicked: v => Config.setValue("appearance", "opacity", Math.round((0.3 + v * 0.7) * 20) / 20)
+                }
                 Check {
                     id: windows
 
-                    y: 2 * height
+                    y: 3 * height
                     width: parent.width
                     title: "WINDOW CONTENT"
                     zh: "視窗內容"

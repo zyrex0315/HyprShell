@@ -32,7 +32,7 @@ Item {
         root.value = Math.max(0, Math.min(1, value));
         root.muted = muted;
         if (!panel.shown || panel.hiding)
-            panel.show(220);
+            panel.show(160);
         hide.restart();
     }
 
@@ -52,7 +52,7 @@ Item {
         id: hide
 
         interval: Config.osd.hideDelay
-        onTriggered: panel.hide(180)
+        onTriggered: panel.hide(140)
     }
 
     // ignore the values that arrive while services initialise
@@ -116,7 +116,7 @@ Item {
 
         Rectangle {
             anchors.fill: parent
-            color: Tokens.surface
+            color: Tokens.glass(Tokens.surface)
             border.width: 1
             border.color: Tokens.line2
 

@@ -16,6 +16,7 @@ Singleton {
     readonly property var wired: Networking.devices.values.find(d => d.type === DeviceType.Wired && d.connected) ?? Networking.devices.values.find(d => d.type === DeviceType.Wired && d.hasLink) ?? Networking.devices.values.find(d => d.type === DeviceType.Wired) ?? null
     readonly property bool wifiEnabled: Networking.wifiEnabled
     readonly property bool wiredConnected: wired?.connected ?? false
+    readonly property bool wiredBusy: wired ? (wired.state === ConnectionState.Connecting || wired.state === ConnectionState.Disconnecting) : false
     readonly property var activeWifi: wifi?.networks.values.find(n => n.connected) ?? null
     readonly property bool connected: wiredConnected || activeWifi !== null
     property bool scanning: false
@@ -89,5 +90,34 @@ Singleton {
         if (wifi)
             wifi.scannerEnabled = on;
         scanning = on;
+    }
+
+    function setWiredEnabled(on: bool): void {
+        if (!wired || wiredBusy)
+            return;
+        const dev = wired.name;
+        if (on) {
+            if (wired.network)
+                wired.network.connect();
+            else if (dev)
+                Quickshell.execDetached(["nmcli", "device", "connect", dev]);
+        } else {
+            if (wired.connected)
+                wired.disconnect();
+            else if (dev)
+                Quickshell.execDetached(["nmcli", "device", "disconnect", dev]);
+        }
+        addrRefreshSoon.restart();
+    }
+
+    function toggleWired(): void {
+        setWiredEnabled(!wiredConnected);
+    }
+
+    Timer {
+        id: addrRefreshSoon
+
+        interval: 1500
+        onTriggered: root.refreshAddresses()
     }
 }

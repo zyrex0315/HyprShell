@@ -35,11 +35,11 @@ PanelWindow {
         if (active) {
             up = true;
             veil.opacity = 1;
-            panel.show(300);
+            panel.show(200);
             keys.forceActiveFocus();
         } else if (up) {
             veil.opacity = 0;
-            panel.hide(180);
+            panel.hide(140);
         }
     }
 
@@ -61,12 +61,12 @@ PanelWindow {
         id: veil
 
         anchors.fill: parent
-        color: Tokens.alpha(Tokens.sunk, 0.72)
+        color: Tokens.alpha(Tokens.sunk, 0.55 * Tokens.opacity)
         opacity: 0
 
         Behavior on opacity {
             NumberAnimation {
-                duration: Tokens.ms(140)
+                duration: Tokens.ms(120)
             }
         }
     }
@@ -89,7 +89,7 @@ PanelWindow {
 
         Rectangle {
             anchors.fill: parent
-            color: Tokens.bg
+            color: Tokens.glass(Tokens.bg)
             border.width: 1
             border.color: Tokens.line3
 

@@ -166,7 +166,7 @@ Item {
     Rectangle {
         visible: root.backdrop
         anchors.fill: parent
-        color: Tokens.bg
+        color: Tokens.glass(Tokens.bg)
     }
 
     MouseArea {
@@ -279,7 +279,7 @@ Item {
 
                         width: 52
                         height: 52
-                        color: shownHere ? Tokens.inv : chipHov.hovered ? Tokens.surface2 : Tokens.surface
+                        color: shownHere ? Tokens.inv : chipHov.hovered ? Tokens.glass(Tokens.surface2) : Tokens.glass(Tokens.surface)
                         border.width: shownHere ? 0 : 1
                         border.color: Tokens.line2
 

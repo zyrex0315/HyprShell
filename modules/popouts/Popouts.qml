@@ -138,7 +138,7 @@ Item {
     Timer {
         id: closeGrace
 
-        interval: 120
+        interval: 90
         onTriggered: root.close()
     }
 
@@ -153,7 +153,8 @@ Item {
         kgrid: kgridComp,
         notifications: notificationsComp,
         media: mediaComp,
-        window: windowComp
+        window: windowComp,
+        nightlight: nightlightComp
     })
 
     Component { id: audioComp; AudioPopout {} }
@@ -167,6 +168,7 @@ Item {
     Component { id: notificationsComp; NotificationsPopout {} }
     Component { id: mediaComp; MediaPopout {} }
     Component { id: windowComp; WindowPopout {} }
+    Component { id: nightlightComp; NightLightPopout {} }
     Component { id: trayComp; TrayMenuPopout { item: root.trayItem } }
 
     Surface {
@@ -260,7 +262,7 @@ Item {
             property: "opacity"
             from: 0
             to: 1
-            duration: Config.animDuration
+            duration: Config.animDurationFast
             easing.type: Easing.OutCubic
         }
     }

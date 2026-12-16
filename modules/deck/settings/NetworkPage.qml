@@ -502,7 +502,17 @@ Item {
             width: parent.width
             en: "ETHERNET"
             zh: "有線"
-            extra: Net.wired ? (Net.wired.connected ? "LINK UP" : "NO LINK") : "NO DEVICE"
+            extra: Net.wired ? (Net.wiredBusy ? (Net.wiredConnected ? "DISCONNECTING" : "CONNECTING") : Net.wired.connected ? "LINK UP" : Net.wired.hasLink ? "DISCONNECTED" : "NO LINK") : "NO DEVICE"
+        }
+        Check {
+            visible: Net.wired !== null
+            width: parent.width
+            title: "ETHERNET"
+            zh: "有線網路"
+            note: Net.wired ? `${Net.wired.name} · ${Net.wiredBusy ? (Net.wiredConnected ? "DISCONNECTING…" : "CONNECTING…") : Net.wiredConnected ? (Net.addressOf(Net.wired) || "CONNECTED") : Net.wired.hasLink ? "LINK UP · OFF" : "NO LINK"}` : "NO DEVICE"
+            enabled: !Net.wiredBusy
+            on: Net.wiredConnected
+            onToggled: Net.toggleWired()
         }
         // the wire, hop by hop
         Row {

@@ -269,7 +269,7 @@ Item {
                 y: wipe.front
                 width: parent.width
                 height: Math.max(0, wipe.height - wipe.front)
-                color: Tokens.bg
+                color: Tokens.glass(Tokens.bg)
             }
             Rectangle {
                 id: bar
@@ -294,7 +294,7 @@ Item {
                 property: "done"
                 from: 0
                 to: 1
-                duration: Tokens.ms(480)
+                duration: Tokens.ms(300)
                 easing.type: Easing.BezierSpline
                 easing.bezierCurve: Tokens.sweep
             }

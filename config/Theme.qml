@@ -53,9 +53,9 @@ Singleton {
     readonly property color container: translucent ? Colours.alpha(Colours.surfaceText, 0.06) : Colours.surfaceContainer
     readonly property color containerHigh: translucent ? Colours.alpha(Colours.surfaceText, 0.1) : Colours.surfaceContainerHigh
     readonly property color containerHighest: translucent ? Colours.alpha(Colours.surfaceText, 0.14) : Colours.surfaceContainerHighest
-    readonly property color panel: lab ? Tokens.surface : fade(frame ? Colours.surface : poster ? Colours.surfaceContainerLow : rim ? Colours.alpha(Colours.surfaceContainerLowest, 0.86) : ledger ? Colours.mix(Colours.surfaceContainerLow, Colours.surfaceContainerLowest, 0.4) : capsule ? Colours.alpha(Colours.surfaceContainerLow, 0.96) : signal ? Colours.alpha(Colours.surfaceContainerLowest, 0.72) : Colours.surfaceContainer)
-    readonly property color panelRaised: lab ? Tokens.surface2 : translucent ? containerHigh : poster ? Colours.surfaceContainerLowest : ledger ? Colours.surfaceContainer : capsule ? Colours.surfaceContainerHigh : (rim || signal) ? Colours.alpha(Colours.surfaceText, 0.05) : Colours.surfaceContainerHigh
-    readonly property color field: lab ? Tokens.surface2 : translucent ? containerHighest : poster ? Colours.surfaceContainerLowest : capsule ? Colours.surfaceContainerHighest : (rim || signal) ? Colours.alpha(Colours.surfaceText, 0.05) : Colours.surfaceContainerHighest
+    readonly property color panel: lab ? fade(Tokens.surface) : fade(frame ? Colours.surface : poster ? Colours.surfaceContainerLow : rim ? Colours.alpha(Colours.surfaceContainerLowest, 0.86) : ledger ? Colours.mix(Colours.surfaceContainerLow, Colours.surfaceContainerLowest, 0.4) : capsule ? Colours.alpha(Colours.surfaceContainerLow, 0.96) : signal ? Colours.alpha(Colours.surfaceContainerLowest, 0.72) : Colours.surfaceContainer)
+    readonly property color panelRaised: lab ? fade(Tokens.surface2) : translucent ? containerHigh : poster ? Colours.surfaceContainerLowest : ledger ? Colours.surfaceContainer : capsule ? Colours.surfaceContainerHigh : (rim || signal) ? Colours.alpha(Colours.surfaceText, 0.05) : Colours.surfaceContainerHigh
+    readonly property color field: lab ? fade(Tokens.surface2) : translucent ? containerHighest : poster ? Colours.surfaceContainerLowest : capsule ? Colours.surfaceContainerHighest : (rim || signal) ? Colours.alpha(Colours.surfaceText, 0.05) : Colours.surfaceContainerHighest
     readonly property int radius: lab ? 0 : rim ? 18 : ledger ? 4 : capsule ? 28 : signal ? 2 : poster ? 6 : frame ? 25 : 20
     readonly property int radiusItem: lab ? 0 : rim ? 10 : ledger ? 0 : capsule ? 14 : signal ? 2 : poster ? 4 : 12
     readonly property int radiusChip: lab ? 0 : (ledger || signal) ? 2 : poster ? 4 : 999
@@ -93,7 +93,7 @@ Singleton {
     readonly property int barMargin: capsule ? 10 : 0           // detached from the screen edge
     readonly property int barSpan: barWidth + barMargin * 2
     readonly property int barRadius: lab ? 0 : capsule ? 24 : rim ? 22 : (ledger || signal || poster || frame) ? 0 : 25
-    readonly property color barColor: lab ? Tokens.surface : fade(frame ? Colours.surface : poster ? Colours.surfaceContainerLowest : capsule ? Colours.alpha(Colours.surfaceContainerLow, 0.96) : rim ? Colours.alpha(Colours.surfaceContainerLowest, 0.9) : ledger ? Colours.surfaceContainerLowest : signal ? Colours.alpha(Colours.surfaceContainerLowest, 0.72) : Colours.alpha(Colours.surface, 0.92))
+    readonly property color barColor: lab ? fade(Tokens.surface) : fade(frame ? Colours.surface : poster ? Colours.surfaceContainerLowest : capsule ? Colours.alpha(Colours.surfaceContainerLow, 0.96) : rim ? Colours.alpha(Colours.surfaceContainerLowest, 0.9) : ledger ? Colours.surfaceContainerLowest : signal ? Colours.alpha(Colours.surfaceContainerLowest, 0.72) : Colours.alpha(Colours.surface, 0.92))
     readonly property bool barEdgeLine: lab ? true : ledger || signal || rim
     readonly property int barItemRadius: lab ? 0 : capsule ? 20 : ledger ? 0 : signal ? 2 : poster ? 4 : 10
     readonly property bool barItemFilled: lab ? true : capsule || poster  // active bar entry is a filled block

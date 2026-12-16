@@ -11,6 +11,7 @@ Singleton {
     readonly property bool ink: Config.appearance.mode === "ink"
     // the Chinese annotations: shown only when appearance.zh is on
     readonly property bool zh: Config.appearance.zh
+    readonly property real opacity: Math.max(0.25, Math.min(1, Config.appearance.opacity))
 
     // a label with its annotation, "EN · 中文", or the English alone
     function bi(en: string, cn: string): string {
@@ -79,5 +80,9 @@ Singleton {
 
     function alpha(c: color, a: real): color {
         return Qt.rgba(c.r, c.g, c.b, a);
+    }
+
+    function glass(c: color): color {
+        return alpha(c, c.a * opacity);
     }
 }

@@ -27,7 +27,7 @@ PanelWindow {
     // out again just before it is full size, so tiles and windows cross-fade
     property real veil: 0
 
-    Behavior on veil { NumberAnimation { duration: Tokens.ms(130) } }
+    Behavior on veil { NumberAnimation { duration: Tokens.ms(90) } }
     // the desktop picture: 1 at rest, smaller as the camera pulls back
     property real deskX: 0
     property real deskY: 0
@@ -39,12 +39,12 @@ PanelWindow {
     property real kPlay: view === "player" && ready && arrived ? 1 : 0
     property real kOv: view === "overview" && ready && arrived ? 1 : 0
 
-    Behavior on kDeck { NumberAnimation { duration: Tokens.ms(320); easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.ease } }
-    Behavior on kDash { NumberAnimation { duration: Tokens.ms(320); easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.ease } }
-    Behavior on kSet { NumberAnimation { duration: Tokens.ms(320); easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.ease } }
-    Behavior on kPlay { NumberAnimation { duration: Tokens.ms(320); easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.ease } }
-    Behavior on kOv { NumberAnimation { duration: Tokens.ms(320); easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.ease } }
-    Behavior on deskOp { NumberAnimation { duration: Tokens.ms(220); easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.ease } }
+    Behavior on kDeck { NumberAnimation { duration: Tokens.ms(220); easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.ease } }
+    Behavior on kDash { NumberAnimation { duration: Tokens.ms(220); easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.ease } }
+    Behavior on kSet { NumberAnimation { duration: Tokens.ms(220); easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.ease } }
+    Behavior on kPlay { NumberAnimation { duration: Tokens.ms(220); easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.ease } }
+    Behavior on kOv { NumberAnimation { duration: Tokens.ms(220); easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.ease } }
+    Behavior on deskOp { NumberAnimation { duration: Tokens.ms(160); easing.type: Easing.BezierSpline; easing.bezierCurve: Tokens.ease } }
 
     // where the card sits in the deck: a quarter in from the sides, a sixth from the top
     readonly property real cardX: Math.round(width / 4)
@@ -90,7 +90,7 @@ PanelWindow {
     function aim(v: string, ms: int, curve): void {
         arrived = false;
         if (v !== "") {
-            arrive.interval = Math.round(Tokens.ms(ms) * 0.55);
+            arrive.interval = Math.round(Tokens.ms(ms) * 0.35);
             arrive.restart();
         }
         const r = rectFor(v);
@@ -138,11 +138,11 @@ PanelWindow {
         } else if (v === "") {
             settle.stop();
             arrive.stop();
-            aim("", 400, Tokens.ease);
-            unveil.interval = Math.round(Tokens.ms(400) * 0.6);
+            aim("", 260, Tokens.ease);
+            unveil.interval = Math.round(Tokens.ms(260) * 0.55);
             unveil.restart();
         } else {
-            aim(v, 500, Tokens.ease);
+            aim(v, 340, Tokens.ease);
         }
     }
 
@@ -201,11 +201,11 @@ PanelWindow {
     Timer {
         id: settle
 
-        interval: 40
+        interval: 16
         onTriggered: {
             root.ready = true;
             root.veil = 1;
-            root.aim(root.view, 460, Tokens.ease);
+            root.aim(root.view, 320, Tokens.ease);
         }
     }
 
@@ -307,7 +307,7 @@ PanelWindow {
         // the table under the card
         Rectangle {
             anchors.fill: parent
-            color: Tokens.sunk
+            color: Tokens.glass(Tokens.sunk)
 
             // the grid stays out of the stations, where it would run through text
             Item {
@@ -497,7 +497,7 @@ PanelWindow {
 
                         width: 96
                         height: 104
-                        color: cur ? Tokens.inv : actHov.hovered ? Tokens.surface2 : Tokens.surface
+                        color: cur ? Tokens.inv : actHov.hovered ? Tokens.glass(Tokens.surface2) : Tokens.glass(Tokens.surface)
                         border.width: cur ? 0 : 1
                         border.color: actHov.hovered ? Tokens.fg : Tokens.line2
 
@@ -546,6 +546,8 @@ PanelWindow {
                 }
 
                 Grid {
+                    readonly property var occ: KGrid.occupancy(root.cell?.activity ?? "")
+
                     y: 6
                     columns: KGrid.columns
                     spacing: 4
@@ -558,7 +560,7 @@ PanelWindow {
                             readonly property int gx: index % KGrid.columns + 1
                             readonly property int gy: Math.floor(index / KGrid.columns) + 1
                             readonly property bool cur: root.cell?.x === gx && root.cell?.y === gy
-                            readonly property bool occ: (KGrid.occupancy(root.cell?.activity ?? "")[gx + "," + gy] ?? 0) > 0
+                            readonly property bool occ: (parent.occ[gx + "," + gy] ?? 0) > 0
 
                             width: 18
                             height: 18
@@ -751,7 +753,7 @@ PanelWindow {
         property string tag
         property string zh
 
-        color: Tokens.surface
+        color: Tokens.glass(Tokens.surface)
         border.width: 1
         border.color: Tokens.line2
 

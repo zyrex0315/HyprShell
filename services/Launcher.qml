@@ -26,11 +26,13 @@ Singleton {
     property var usage: ({})
 
     function show(): void {
-        query = "";
         selected = 0;
         open = true;
         clipList.running = true;
-        compute();
+        if (query !== "")
+            query = "";
+        else
+            compute();
     }
 
     function hide(): void {

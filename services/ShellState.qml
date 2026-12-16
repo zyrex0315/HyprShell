@@ -15,6 +15,8 @@ Singleton {
     readonly property bool keepAwake: adapter.keepAwake ?? false
     readonly property bool desktopClock: adapter.desktopClock ?? true
     readonly property bool deskLyrics: adapter.deskLyrics ?? false
+    readonly property bool nightLight: adapter.nightLight ?? false
+    readonly property int nightLightTemp: adapter.nightLightTemp ?? 4000
     property bool ready: false
     property var queued: ({})
     property Item activeEntry: null   // bar entry that last opened a popout (not persisted)
@@ -63,6 +65,8 @@ Singleton {
             property bool keepAwake: false
             property bool desktopClock: true
             property bool deskLyrics: false
+            property bool nightLight: false
+            property int nightLightTemp: 4000
         }
     }
 
