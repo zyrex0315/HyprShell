@@ -68,7 +68,7 @@ Surface {
         if (diff < 60)
             return Math.floor(diff) + "m";
         if (new Date().toDateString() === d.toDateString())
-            return Qt.formatTime(d, "HH:mm");
+            return Qt.formatTime(d, "hh:mm AP");
         return Qt.formatDate(d, "d MMM");
     }
 

@@ -243,7 +243,7 @@ Item {
                     Lbl {
                         x: 16
                         anchors.verticalCenter: parent.verticalCenter
-                        text: Qt.formatDateTime(new Date(parent.modelData.time), "MM.dd HH:mm")
+                        text: Qt.formatDateTime(new Date(parent.modelData.time), "MM.dd hh:mm AP")
                     }
                     Lbl {
                         x: 130

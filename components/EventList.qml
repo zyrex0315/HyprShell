@@ -43,11 +43,11 @@ Item {
 
     function timeLabel(ev: var): string {
         if (ev.task)
-            return ev.allDay ? "Due" : `Due ${Qt.formatTime(ev.s, "HH:mm")}`;
+            return ev.allDay ? "Due" : `Due ${Qt.formatTime(ev.s, "hh:mm AP")}`;
         if (ev.allDay)
             return "All day";
-        const s = Qt.formatTime(ev.s, "HH:mm");
-        const e = Qt.formatTime(ev.e, "HH:mm");
+        const s = Qt.formatTime(ev.s, "hh:mm AP");
+        const e = Qt.formatTime(ev.e, "hh:mm AP");
         return s === e ? s : `${s}–${e}`;
     }
 

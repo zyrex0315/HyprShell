@@ -38,6 +38,14 @@ Item {
         return String(n).padStart(2, "0");
     }
 
+    function hour12(n: int): int {
+        return n % 12 || 12;
+    }
+
+    function meridiem(n: int): string {
+        return n < 12 ? "AM" : "PM";
+    }
+
     function collect(item: Item, out): void {
         for (const c of item.children) {
             if (!c.visible)
@@ -161,7 +169,7 @@ Item {
                 x: 22
 
                 Roll {
-                    value: root.p2(clock.hours)
+                    value: root.p2(root.hour12(clock.hours))
                     family: Tokens.display
                     weight: Tokens.thin
                     pixelSize: 64
@@ -178,6 +186,12 @@ Item {
                     family: Tokens.display
                     weight: Tokens.thin
                     pixelSize: 64
+                }
+                Lbl {
+                    y: 34
+                    strong: true
+                    size: 11
+                    text: root.meridiem(clock.hours)
                 }
             }
             Lbl {
@@ -312,7 +326,7 @@ Item {
             icon: "event"
             key: "AGENDA"
             zh: "行程"
-            value: root.next ? `${Qt.formatTime(root.next.s, "HH:mm")} ${root.next.title}` : "FREE"
+            value: root.next ? `${Qt.formatTime(root.next.s, "hh:mm AP")} ${root.next.title}` : "FREE"
             opacity: root.fade(8)
         }
         RailRow {

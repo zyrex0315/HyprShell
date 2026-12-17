@@ -16,6 +16,14 @@ Item {
         return String(n).padStart(2, "0");
     }
 
+    function hour12(n: int): int {
+        return n % 12 || 12;
+    }
+
+    function meridiem(n: int): string {
+        return n < 12 ? "AM" : "PM";
+    }
+
     Component.onCompleted: Resources.watchers++
     Component.onDestruction: Resources.watchers--
 
@@ -38,7 +46,7 @@ Item {
                 y: 20
 
                 Roll {
-                    value: root.p2(clock.hours)
+                    value: root.p2(root.hour12(clock.hours))
                     family: Tokens.display
                     weight: Tokens.thin
                     pixelSize: 150
@@ -55,6 +63,12 @@ Item {
                     family: Tokens.display
                     weight: Tokens.thin
                     pixelSize: 150
+                }
+                Lbl {
+                    y: 88
+                    strong: true
+                    size: 13
+                    text: root.meridiem(clock.hours)
                 }
             }
             Lbl {
@@ -196,7 +210,7 @@ Item {
                 Lbl {
                     x: 20
                     anchors.verticalCenter: parent.verticalCenter
-                    text: Qt.formatTime(parent.modelData.s, "HH:mm")
+                    text: Qt.formatTime(parent.modelData.s, "hh:mm AP")
                 }
                 Txt {
                     x: 80

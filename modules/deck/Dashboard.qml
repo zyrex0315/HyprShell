@@ -30,6 +30,19 @@ Item {
         return String(n).padStart(2, "0");
     }
 
+    function hour12(n: int): int {
+        return n % 12 || 12;
+    }
+
+    function meridiem(n: int): string {
+        return n < 12 ? "AM" : "PM";
+    }
+
+    function hourLabel(n: int): string {
+        const h = n % 24;
+        return `${root.p2(h % 12 || 12)} ${h < 12 ? "AM" : "PM"}`;
+    }
+
     function bytes(n: real): string {
         if (n >= 1073741824)
             return (n / 1073741824).toFixed(1) + "G";
@@ -161,7 +174,7 @@ Item {
 
             Row {
                 Roll {
-                    value: root.p2(clock.hours)
+                    value: root.p2(root.hour12(clock.hours))
                     family: Tokens.display
                     weight: Tokens.thin
                     pixelSize: root.clockPx
@@ -178,6 +191,12 @@ Item {
                     family: Tokens.display
                     weight: Tokens.thin
                     pixelSize: root.clockPx
+                }
+                Lbl {
+                    y: root.clockPx - 38
+                    strong: true
+                    size: 14
+                    text: root.meridiem(clock.hours)
                 }
             }
             Row {
@@ -250,7 +269,7 @@ Item {
                         Txt {
                             readonly property date u: new Date(clock.date.getTime() + clock.date.getTimezoneOffset() * 60000 + parent.modelData[1] * 3600000)
 
-                            text: `${root.p2(u.getHours())}:${root.p2(u.getMinutes())}`
+                            text: Qt.formatTime(u, "hh:mm AP")
                             font.family: Tokens.display
                             font.weight: Tokens.bold
                             font.pixelSize: 20
@@ -295,7 +314,7 @@ Item {
                     Lbl {
                         visible: parent.index % 2 === 0
                         y: 3
-                        text: root.p2(8 + parent.index)
+                        text: root.hourLabel(8 + parent.index)
                         size: 9
                     }
                 }
@@ -353,7 +372,7 @@ Item {
                     anchors.right: parent.right
                     y: -16
                     strong: true
-                    text: `NOW ${root.p2(clock.hours)}:${root.p2(clock.minutes)}`
+                    text: `NOW ${root.p2(root.hour12(clock.hours))}:${root.p2(clock.minutes)} ${root.meridiem(clock.hours)}`
                 }
             }
             Lbl {
@@ -628,7 +647,7 @@ Item {
                     Lbl {
                         x: 4
                         anchors.verticalCenter: parent.verticalCenter
-                        text: Qt.formatTime(new Date(parent.modelData.time), "HH:mm")
+                        text: Qt.formatTime(new Date(parent.modelData.time), "hh:mm AP")
                     }
                     Lbl {
                         x: 60

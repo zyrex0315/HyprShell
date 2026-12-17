@@ -364,6 +364,7 @@ PanelWindow {
 
         width: label.implicitWidth + 24
         height: 30
+        radius: 6
         color: primary ? (hov.hovered ? Tokens.warnFg : Tokens.warn) : picked || hov.hovered ? Tokens.warnFg : "transparent"
         border.width: primary || picked || hov.hovered ? 0 : 1
         border.color: Tokens.alpha(Tokens.warnFg, 0.5)

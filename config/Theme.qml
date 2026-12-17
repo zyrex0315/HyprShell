@@ -57,9 +57,9 @@ Singleton {
     readonly property color panelRaised: lab ? fade(Tokens.surface2) : translucent ? containerHigh : poster ? Colours.surfaceContainerLowest : ledger ? Colours.surfaceContainer : capsule ? Colours.surfaceContainerHigh : (rim || signal) ? Colours.alpha(Colours.surfaceText, 0.05) : Colours.surfaceContainerHigh
     readonly property color field: lab ? fade(Tokens.surface2) : translucent ? containerHighest : poster ? Colours.surfaceContainerLowest : capsule ? Colours.surfaceContainerHighest : (rim || signal) ? Colours.alpha(Colours.surfaceText, 0.05) : Colours.surfaceContainerHighest
     readonly property int radius: lab ? 0 : rim ? 18 : ledger ? 4 : capsule ? 28 : signal ? 2 : poster ? 6 : frame ? 25 : 20
-    readonly property int radiusItem: lab ? 0 : rim ? 10 : ledger ? 0 : capsule ? 14 : signal ? 2 : poster ? 4 : 12
-    readonly property int radiusChip: lab ? 0 : (ledger || signal) ? 2 : poster ? 4 : 999
-    readonly property int radiusTile: lab ? 0 : rim ? 12 : ledger ? 2 : capsule ? 20 : signal ? 2 : poster ? 6 : 14
+    readonly property int radiusItem: lab ? 10 : rim ? 10 : ledger ? 0 : capsule ? 14 : signal ? 2 : poster ? 4 : 12
+    readonly property int radiusChip: lab ? 999 : (ledger || signal) ? 2 : poster ? 4 : 999
+    readonly property int radiusTile: lab ? 12 : rim ? 12 : ledger ? 2 : capsule ? 20 : signal ? 2 : poster ? 6 : 14
     readonly property bool solid: lab ? false : poster                // chips / tiles / bar entries are solid blocks
     readonly property int borderWidth: lab ? 1 : (ledger || signal || rim || style === "classic") ? 1 : 0
     readonly property color borderColor: lab ? Tokens.line2 : signal ? Colours.alpha(Colours.tertiary, 0.18) : rim ? Colours.alpha(Colours.outlineVariant, 0.45) : ledger ? Colours.outlineVariant : Colours.alpha(Colours.outlineVariant, 0.5)

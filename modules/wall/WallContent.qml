@@ -33,6 +33,14 @@ Item {
         return String(n).padStart(2, "0");
     }
 
+    function hour12(n: int): int {
+        return n % 12 || 12;
+    }
+
+    function meridiem(n: int): string {
+        return n < 12 ? "AM" : "PM";
+    }
+
     function dateLine(d: date): string {
         const days = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
         const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
@@ -365,7 +373,7 @@ Item {
             anchors.right: parent.right
 
             Roll {
-                value: root.p2(clock.hours)
+                value: root.p2(root.hour12(clock.hours))
                 family: Tokens.display
                 weight: Tokens.thin
                 pixelSize: 190
@@ -382,6 +390,13 @@ Item {
                 family: Tokens.display
                 weight: Tokens.thin
                 pixelSize: 190
+            }
+            Lbl {
+                anchors.baseline: parent.bottom
+                anchors.baselineOffset: -18
+                strong: true
+                size: 16
+                text: root.meridiem(clock.hours)
             }
         }
         Row {

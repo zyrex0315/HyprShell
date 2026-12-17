@@ -712,6 +712,7 @@ PanelWindow {
         width: parent ? parent.width - 32 : 0
         height: 52
         anchors.bottomMargin: 16
+        radius: 10
         color: navHov.hovered ? Tokens.inv : "transparent"
         border.width: navHov.hovered ? 0 : 1
         border.color: Tokens.line3

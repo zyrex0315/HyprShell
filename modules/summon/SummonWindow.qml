@@ -116,7 +116,7 @@ PanelWindow {
                     spacing: 0
 
                     StyledText {
-                        text: Qt.formatDateTime(clock.date, "HH:mm")
+                        text: Qt.formatDateTime(clock.date, "hh:mm AP")
                         font.family: Theme.fontLabel
                         font.pixelSize: 28
                         font.weight: Font.DemiBold

@@ -19,6 +19,14 @@ WlSessionLockSurface {
         return String(n).padStart(2, "0");
     }
 
+    function hour12(n: int): int {
+        return n % 12 || 12;
+    }
+
+    function meridiem(n: int): string {
+        return n < 12 ? "AM" : "PM";
+    }
+
     Item {
         id: root
 
@@ -120,7 +128,7 @@ WlSessionLockSurface {
 
                 Lbl {
                     anchors.right: parent.right
-                    text: `LOCKED AT ${Qt.formatTime(surface.lock.lockedAt, "HH:mm:ss")}`
+                    text: `LOCKED AT ${Qt.formatTime(surface.lock.lockedAt, "hh:mm:ss AP")}`
                 }
                 Lbl {
                     anchors.right: parent.right
@@ -149,7 +157,7 @@ WlSessionLockSurface {
 
                 Row {
                     Roll {
-                        value: surface.p2(clock.hours)
+                        value: surface.p2(surface.hour12(clock.hours))
                         family: Tokens.display
                         weight: Tokens.thin
                         pixelSize: 320
@@ -166,6 +174,12 @@ WlSessionLockSurface {
                         family: Tokens.display
                         weight: Tokens.thin
                         pixelSize: 320
+                    }
+                    Lbl {
+                        y: 210
+                        strong: true
+                        size: 18
+                        text: surface.meridiem(clock.hours)
                     }
                     Item {
                         width: 24
@@ -269,7 +283,7 @@ WlSessionLockSurface {
                     anchors.verticalCenter: parent.verticalCenter
 
                     Roll {
-                        value: surface.p2(clock.hours)
+                        value: surface.p2(surface.hour12(clock.hours))
                         family: Tokens.display
                         weight: Tokens.thin
                         pixelSize: 220
@@ -286,6 +300,12 @@ WlSessionLockSurface {
                         family: Tokens.display
                         weight: Tokens.thin
                         pixelSize: 220
+                    }
+                    Lbl {
+                        y: 150
+                        strong: true
+                        size: 14
+                        text: surface.meridiem(clock.hours)
                     }
                 }
                 Column {
