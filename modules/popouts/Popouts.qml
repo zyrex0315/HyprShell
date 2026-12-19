@@ -147,6 +147,7 @@ Item {
         network: networkComp,
         bluetooth: bluetoothComp,
         phone: phoneComp,
+        note: noteComp,
         airdrop: airdropComp,
         calendar: calendarComp,
         resources: resourcesComp,
@@ -162,6 +163,7 @@ Item {
     Component { id: networkComp; NetworkPopout {} }
     Component { id: bluetoothComp; BluetoothPopout {} }
     Component { id: phoneComp; PhoneConnectPopout {} }
+    Component { id: noteComp; NotePopout {} }
     Component { id: airdropComp; AirDropPopout {} }
     Component { id: calendarComp; CalendarPopout {} }
     Component { id: resourcesComp; ResourcesPopout {} }

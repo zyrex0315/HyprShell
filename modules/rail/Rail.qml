@@ -306,12 +306,20 @@ Item {
             opacity: root.fade(5)
         }
         RailRow {
+            popout: "note"
+            icon: "edit_note"
+            key: "NOTE"
+            zh: "筆記"
+            value: ShellState.note ? "SAVED" : "WRITE"
+            opacity: root.fade(6)
+        }
+        RailRow {
             popout: "audio"
             icon: Audio.muted ? "volume_off" : "volume_up"
             key: "AUDIO"
             zh: "音訊"
             value: Audio.muted ? "MUTED" : String(Math.round(Audio.volume * 100)).padStart(3, "0")
-            opacity: root.fade(6)
+            opacity: root.fade(7)
         }
         RailRow {
             popout: "airdrop"
@@ -320,7 +328,7 @@ Item {
             key: "AIRDROP"
             zh: "投送"
             value: !AirDrop.enabled ? "OFF" : AirDrop.pending.length ? `${AirDrop.pending.length} PENDING` : AirDrop.receiving ? "VISIBLE" : "HIDDEN"
-            opacity: root.fade(7)
+            opacity: root.fade(8)
         }
         RailRow {
             popout: "notifications"
@@ -328,7 +336,7 @@ Item {
             key: "NOTIFY"
             zh: "通知"
             value: Notifs.dnd ? "DND" : Notifs.unread ? `${root.p2(Notifs.unread)} NEW` : "CLEAR"
-            opacity: root.fade(8)
+            opacity: root.fade(9)
         }
         RailRow {
             popout: "calendar"
@@ -336,7 +344,7 @@ Item {
             key: "AGENDA"
             zh: "行程"
             value: root.next ? `${Qt.formatTime(root.next.s, "hh:mm AP")} ${root.next.title}` : "FREE"
-            opacity: root.fade(9)
+            opacity: root.fade(10)
         }
         RailRow {
             id: nightRow
@@ -347,7 +355,7 @@ Item {
             key: "NIGHT"
             zh: "夜覽"
             value: NightLight.enabled ? `${NightLight.temperature}K` : "OFF"
-            opacity: root.fade(10)
+            opacity: root.fade(11)
             onClicked: m => {
                 if (m.button === Qt.LeftButton)
                     NightLight.toggle();
@@ -362,13 +370,13 @@ Item {
             key: "PLAYER"
             zh: "播放"
             value: Players.active ? `${Players.active.isPlaying ? "▶" : "Ⅱ"} ${Players.active.trackTitle}` : ""
-            opacity: root.fade(11)
+            opacity: root.fade(12)
         }
 
         Section {
             no: "02"
             title: Tokens.bi("SYSTEM", "系統")
-            opacity: root.fade(12)
+            opacity: root.fade(13)
         }
 
         RailRow {
@@ -376,7 +384,7 @@ Item {
 
             popout: "resources"
             height: 88
-            opacity: root.fade(13)
+            opacity: root.fade(14)
 
             Column {
                 x: 22
@@ -442,7 +450,7 @@ Item {
                 height: 36
                 indent: 28
                 key: (modelData.tooltipTitle || modelData.title || modelData.id).toUpperCase()
-                opacity: root.fade(13)
+                opacity: root.fade(14)
                 onClicked: m => {
                     if (m.button === Qt.LeftButton)
                         modelData.activate();

@@ -69,6 +69,8 @@ scrcpy mirroring is USB-only to avoid Wi-Fi latency. Connect one phone by USB,
 enable USB debugging and accept its authorization prompt. The shell uses a
 lower-load 1280-pixel, 60 fps, 4 Mbps video profile.
 
+The NOTE row in the side rail opens a persistent, auto-saved note.
+
 ## License
 
 MIT

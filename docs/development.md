@@ -34,7 +34,8 @@ in `hypr/scheme/current.lua`). Without it the shell itself is unaffected.
   `Chip`.
 - `services/` — singletons: `Colours` (hot-loads
   `$XDG_STATE_HOME/scheme/colours.json`), `Wallpaper`, `ShellState`
-  (persisted toggles: bar pin, DND, keep awake, desktop clock), `Audio`
+  (persisted toggles: bar pin, DND, keep awake, desktop clock; plus the
+  side-rail note), `Audio`
   (Pipewire), `Net` (Quickshell.Networking), `Vpn` (nmcli), `Brightness`
   (brightnessctl + ddcutil), `Resources`, `Session`, `KGrid` (reads the
   per-instance `kgrid.json` written by `kgrid.lua`), `Idle` (inhibitor on
@@ -73,6 +74,7 @@ in `hypr/scheme/current.lua`). Without it the shell itself is unaffected.
   The phone popout uses `PhoneConnect`; KDE Connect's desktop app provides
   its full plugin set, while scrcpy mirroring selects a USB-connected device
   and requires authorized USB debugging.
+  The NOTE row opens an auto-saved editor backed by `ShellState`.
   Tray icons get one popout each (`tray:<item id>`, `TrayMenuPopout`):
   hovering an icon shows the app's DBus menu, submenus drill down behind
   a back row; left click activates the app, right click pins the menu.
