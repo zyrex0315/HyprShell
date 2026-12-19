@@ -9,8 +9,8 @@
         "opacity": 0.5,
         "style": "lab",
         "type": "technical",
-        "windows": true,
-        "zh": true
+        "windows": false,
+        "zh": false
     },
     "bar": {
         "autoHide": true,
@@ -202,7 +202,7 @@
         "width": 340
     },
     "resources": {
-        "interval": 2000
+        "interval": 5000
     },
     "screenshot": {
         "directory": "Pictures/Screenshots"

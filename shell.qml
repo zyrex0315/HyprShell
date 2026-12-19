@@ -26,7 +26,7 @@ ShellRoot {
 
     // singletons with side effects (IPC handlers, shortcuts, inhibitor
     // surface, pollers) must be touched once to be instantiated
-    Component.onCompleted: [Requests, Idle, Vpn, Brightness, ShellState, Audio, Picker, Notifs, Launcher, Players, Polkit, Overview, Battery, Summon, GameMode, LabScheme, Clipboard, NightLight]
+    Component.onCompleted: [Requests, Idle, Vpn, Brightness, ShellState, Audio, Picker, Notifs, Launcher, Players, Polkit, Overview, Battery, Summon, GameMode, LabScheme, Clipboard, NightLight, PhoneConnect]
 
     Variants {
         model: Quickshell.screens

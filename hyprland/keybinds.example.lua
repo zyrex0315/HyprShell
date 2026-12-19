@@ -20,6 +20,7 @@ bind("SUPER + D",       ipc("summon toggle"))
 bind("SUPER + Escape",  dsp.global("x-shell:session"))
 bind("CTRL + ALT + N",  dsp.global("x-shell:notifications"))
 bind("CTRL + ALT + C",  ipc("notifs clear"))
+bind("SUPER + ALT + P", dsp.global("x-shell:phone"))
 
 -- the lock; hyprlock only while the shell is not running
 local lock = "qs -c x-shell ipc call lock lock 2>/dev/null || pidof hyprlock || hyprlock"

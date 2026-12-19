@@ -71,6 +71,13 @@ Singleton {
 
     GlobalShortcut {
         appid: "x-shell"
+        name: "phone"
+        description: "Open KDE Connect and phone controls"
+        onPressed: root.popout("phone")
+    }
+
+    GlobalShortcut {
+        appid: "x-shell"
         name: "notifications"
         description: "Open the notification centre"
         onPressed: root.popout("notifications")

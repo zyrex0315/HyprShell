@@ -14,6 +14,8 @@ A desktop shell for Hyprland, built with [Quickshell](https://quickshell.org).
   GTK / Qt apps follow the shell's colours
 - Optional: [hyprimate](https://github.com/JustinBacher/hyprimate) for the
   window effects — `hyprpm add` it, but don't enable it; the shell loads it
+- Optional: `kdeconnect` and `scrcpy` for the phone popout (KDE Connect pairing
+  and plugins, clipboard and device actions, plus phone mirroring)
 
 ## Install
 
@@ -58,6 +60,14 @@ end)
 In the launcher, `>mode`, `>accent` and `>type` change the look, `=` is a
 calculator, `;` searches the clipboard and `:` finds emoji. Everything else
 is in Settings, which saves to `config.json`.
+
+The PHONE rail row opens KDE Connect controls (`Super + Alt + P` when using
+the example keybinds). Pair the phone with KDE Connect on both devices; the
+popout also opens the full KDE Connect app for file sharing, SMS, notifications
+and other enabled plugins.
+scrcpy mirroring is USB-only to avoid Wi-Fi latency. Connect one phone by USB,
+enable USB debugging and accept its authorization prompt. The shell uses a
+lower-load 1280-pixel, 60 fps, 4 Mbps video profile.
 
 ## License
 

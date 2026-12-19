@@ -47,8 +47,10 @@ in `hypr/scheme/current.lua`). Without it the shell itself is unaffected.
   scheme file also makes Hyprland auto-reload), `Players` (Mpris), `Lyrics` (LRCLIB synced lyrics for the
   active player, cached per track; created on first use; also the position
   and line the desk lyrics on the wallpaper read, polled only while they can
-  show), `Covered` (the workspaces a tiled or fullscreen window fills, so the
-  wallpaper is hidden; tracked only while the desk lyrics are on), `Sys` (host,
+  show), `PhoneConnect` (KDE Connect device discovery and actions plus
+  scrcpy mirroring), `Covered` (the workspaces a tiled or fullscreen window
+  fills, so the wallpaper is hidden; tracked only while the desk lyrics are on),
+  `Sys` (host,
   kernel, uptime), `MonitorWorkspace` (a monitor's workspace, held over the
   null Quickshell reports right after a focus change across monitors — use
   it instead of `HyprlandMonitor.activeWorkspace`), `Polkit`, `Requests`
@@ -68,6 +70,9 @@ in `hypr/scheme/current.lua`). Without it the shell itself is unaffected.
   `Rail.qml`, `bar.entries` / `bar.position` are not read). Rows with a
   `popout` id are hover targets.
 - `modules/popouts/` — `Popouts` container plus one file per popout.
+  The phone popout uses `PhoneConnect`; KDE Connect's desktop app provides
+  its full plugin set, while scrcpy mirroring selects a USB-connected device
+  and requires authorized USB debugging.
   Tray icons get one popout each (`tray:<item id>`, `TrayMenuPopout`):
   hovering an icon shows the app's DBus menu, submenus drill down behind
   a back row; left click activates the app, right click pins the menu.
