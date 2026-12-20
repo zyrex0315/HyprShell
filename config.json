@@ -1,6 +1,6 @@
 {
     "animation": {
-        "scale": 0.9
+        "scale": 1
     },
     "appearance": {
         "accent": "violet",
@@ -9,7 +9,7 @@
         "opacity": 0.5,
         "style": "lab",
         "type": "technical",
-        "windows": false,
+        "windows": true,
         "zh": false
     },
     "bar": {

@@ -264,7 +264,7 @@ values of their own), `bar` (toggle/pin/unpin/isPinned — the rail),
 (clear/toggleDnd/dnd), `launcher` (toggle/open/close/search/clipboard),
 `overview` (toggle/open/close), `popout` (open <id>/close), `screenshot`
 (region/regionCopy/cancel/capture), `session` (lock/suspend/logout),
-`media` (playPause/next/previous/stop), `wallpaper` (set/get), `calendar` (sync/refresh/status/count/setDir <path>/getDir), `todo` (items/count/toggle <uid>/add <text>), `theme`
+`media` (playPause/next/previous/stop), `wallpaper` (open/random/set/get), `calendar` (sync/refresh/status/count/setDir <path>/getDir), `todo` (items/count/toggle <uid>/add <text>), `theme`
 (set <style>/get/cycle/mode <paper|ink>/accent <name>/type <preset> — rewrites config.json through the adapter, so keys it does not know are dropped),
 `dashboard` (toggle/open/close — the dashboard station; also SUPER+G), `summon` (toggle/open/center/hide — a deck with clock, workspaces, volume,
 brightness, media and a search shortcut that scales out of the pointer

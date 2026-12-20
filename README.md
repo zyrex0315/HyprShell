@@ -52,14 +52,18 @@ end)
 | Shift + ← → ↓ ↑ in the deck | Dashboard, Settings, Player, Overview |
 | Super + Tab | Overview |
 | Super + V | Clipboard |
+| Super + W | Random wallpaper |
+| Super + Shift + W | Wallpaper carousel |
 | Super + L | Lock |
 | Super + Shift + S | Screenshot |
 | Ctrl + Super + arrows | Move around the workspace grid (add Shift to take the window along) |
 | Ctrl + Super + Space, Z … E | Switch activity |
 
 In the launcher, `>mode`, `>accent` and `>type` change the look, `=` is a
-calculator, `;` searches the clipboard and `:` finds emoji. Everything else
-is in Settings, which saves to `config.json`.
+calculator, `;` searches the clipboard and `:` finds emoji. The wallpaper
+carousel previews the previous and next images; use Left/Right, its arrow
+buttons, or swipe to choose one. Random selection uses the images beside the
+current wallpaper.
 
 The PHONE rail row opens KDE Connect controls (`Super + Alt + P` when using
 the example keybinds). Pair the phone with KDE Connect on both devices; the

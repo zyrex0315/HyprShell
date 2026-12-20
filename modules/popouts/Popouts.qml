@@ -155,6 +155,7 @@ Item {
         kgrid: kgridComp,
         notifications: notificationsComp,
         media: mediaComp,
+        wallpaper: wallpaperComp,
         window: windowComp,
         nightlight: nightlightComp
     })
@@ -171,6 +172,7 @@ Item {
     Component { id: kgridComp; KGridPopout { monitor: root.monitor } }
     Component { id: notificationsComp; NotificationsPopout {} }
     Component { id: mediaComp; MediaPopout {} }
+    Component { id: wallpaperComp; WallpaperPopout {} }
     Component { id: windowComp; WindowPopout {} }
     Component { id: nightlightComp; NightLightPopout {} }
     Component { id: trayComp; TrayMenuPopout { item: root.trayItem } }

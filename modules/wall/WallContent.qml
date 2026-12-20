@@ -55,10 +55,9 @@ Item {
         monitor: root.monitor
     }
 
-        // Replace the solid Rectangle on lines 45-48 with these two items:
     Image {
         anchors.fill: parent
-        source: "file:///home/zyrex/Downloads/Anime.png"
+        source: Wallpaper.imageSource
         fillMode: Image.PreserveAspectCrop
         asynchronous: true
     }
@@ -68,7 +67,6 @@ Item {
         color: Tokens.bg
         opacity: 0.45 // Adjust between 0.0 (bright image) and 0.8 (darker, easier-to-read grid)
     }
-
 
     // crosses every 160 px; the field drifts a fraction of a cell per step
     Item {
